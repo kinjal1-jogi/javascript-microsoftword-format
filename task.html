@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mini Word Editor</title>
+
+    <style>
+
+        body{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to right, #dbeafe, #f0f9ff);
+            font-family: Arial, sans-serif;
+        }
+
+        .container{
+            width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1{
+            margin-bottom: 20px;
+            color: #2563eb;
+        }
+
+        .toolbar{
+            margin-bottom: 20px;
+        }
+
+        button{
+            width: 60px;
+            height: 45px;
+            margin: 5px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #2563eb;
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background-color: #1d4ed8;
+            transform: scale(1.05);
+        }
+
+        #text{
+            width: 100%;
+            height: 250px;
+            font-size: 24px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #93c5fd;
+            outline: none;
+            resize: none;
+            box-sizing: border-box;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Mini Microsoft Word</h1>
+
+        <div class="toolbar">
+
+            <button onclick="boldText()">B</button>
+
+            <button onclick="italicText()">I</button>
+
+            <button onclick="underlineText()">U</button>
+
+        </div>
+
+
+        <textarea id="text" placeholder="Write something here..."></textarea>
+
+    </div>
+
+
+<script>
+
+    // DOM METHOD
+    let text = document.getElementById("text");
+
+
+    // BOLD
+    function boldText(){
+
+        if(text.style.fontWeight != "bold" && text.value != ""){
+
+            text.style.fontWeight = "bold";
+
+        }
+
+        else{
+
+            text.style.fontWeight = "normal";
+
+        }
+
+    }
+
+
+
+    // ITALIC
+    function italicText(){
+
+        if(text.style.fontStyle != "italic"){
+
+            text.style.fontStyle = "italic";
+
+        }
+
+        else{
+
+            text.style.fontStyle = "normal";
+
+        }
+
+    }
+
+
+
+    // UNDERLINE
+    function underlineText(){
+
+        if(text.style.textDecoration != "underline"){
+
+            text.style.textDecoration = "underline";
+
+        }
+
+        else{
+
+            text.style.textDecoration = "none";
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
